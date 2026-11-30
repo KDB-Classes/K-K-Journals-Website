@@ -8,7 +8,7 @@ The source uploads did not include assets. Replacement responsive CSS, JavaScrip
 
 Privacy and terms pages remain drafts for business review. Confirm service scope and contact details before publication. No payment collection is configured.
 
-Added admission-process.html and admission-enquiry.html, based on the public admission pages. The admission enquiry form saves to the same local CSV register when used through the local server.
+Added admission-process.html and contact.html, based on the public admission pages. The admission enquiry form saves to the same local CSV register when used through the local server.
 
 Added journey.html: one-page visual history from 2014 to 2026, with original gallery photos, era sections, category filters and keyboard-accessible photo viewer. Open journey.html directly or choose Since 2014 in navigation. Photographs are bundled for offline viewing.
 
@@ -24,7 +24,7 @@ To start it on Windows:
 
 Do not open index.html directly or use VS Code Live Server for form submissions. Use the address above so the forms can reach the saving service. The server listens only on this computer (127.0.0.1). This is for local/demo use; it is not reachable by public website visitors. For public use, deploy a protected backend.
 
-Saved enquiries are in data/enquiries.csv and can be opened in Excel. Keep that file private. To remove the saved enquiries, stop the server and delete data/enquiries.csv. To remove the local saving feature, stop the server and remove server.js; restore the previous email-draft handling in assets/script.js and the Contact and Admission form wording in contact.html and admission-enquiry.html.
+Saved enquiries are in data/enquiries.csv and can be opened in Excel. Keep that file private. To remove the saved enquiries, stop the server and delete data/enquiries.csv. To remove the local saving feature, stop the server and remove server.js; restore the previous email-draft handling in assets/script.js and the Contact and Admission form wording in contact.html and contact.html.
 
 EMAIL DELIVERY
 

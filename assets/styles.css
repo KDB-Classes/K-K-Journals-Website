@@ -295,6 +295,11 @@ textarea {
     padding: 10px
 }
 
+.req {
+    color: #dc2626;
+    font-weight: bold;
+    }
+
 textarea {
     min-height: 150px
 }

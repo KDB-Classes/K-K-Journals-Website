@@ -19,6 +19,7 @@ document
 document
   .querySelectorAll("[data-year]")
   .forEach((a) => (a.textContent = new Date().getFullYear()));
+
 async function submitLocalEnquiry(form, payload, status) {
   const submit = form.querySelector('[type="submit"]');
   const originalLabel = submit.textContent;
@@ -47,6 +48,10 @@ async function submitLocalEnquiry(form, payload, status) {
         `Name: ${payload.name}`,
         `Email: ${payload.email}`,
         payload.phone ? `Phone: ${payload.phone}` : "",
+        payload.alternatePhone ? `Alternate Phone: ${payload.alternatePhone}` : "",
+        payload.city ? `City: ${payload.city}` : "",
+        payload.state ? `State: ${payload.state}` : "",
+        payload.qualification ? `Qualification: ${payload.qualification}` : "",
         `Service: ${payload.service}`,
         "",
         payload.requirements,
@@ -92,6 +97,10 @@ if (form) {
         name: data.get("name"),
         email: data.get("email"),
         phone: data.get("phone"),
+        alternatePhone: data.get("altMobile"),
+        city: data.get("city"),
+        state: data.get("state"),
+        qualification: data.get("qualification"),
         service: data.get("service"),
         requirements: data.get("message"),
         agree: data.get("agree") === "on",
@@ -127,6 +136,7 @@ if (admission) {
     );
   });
 }
+
 (() => {
   const carousel = document.querySelector(".home-slider");
   if (!carousel) return;
