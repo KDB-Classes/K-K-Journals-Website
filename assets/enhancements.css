@@ -693,3 +693,26 @@ img.image-ready {
     .roadmap-steps::before { top: 19px; }
     .admission-page .flow-list { grid-template-columns: 1fr; }
 }
+
+/* Update for Sara: compact hero, shortcut pills, role labels, and consistent team cards. */
+.team-page .page-hero { padding: 38px 0 34px; }
+.team-page .page-hero h1 { margin: 10px 0; font-size: clamp(40px, 5vw, 58px); }
+.team-page .page-hero p { max-width: 720px; margin: 12px auto 0; font-size: 17px; }
+.team-jump { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin: 24px auto 0; }
+.team-jump a { display: inline-flex; align-items: center; justify-content: center; padding: 10px 16px; border: 1px solid #e3cdd4; border-radius: 999px; background: #fff; color: #701f35; text-decoration: none; font-size: 14px; font-weight: 700; box-shadow: 0 4px 14px #481c2b0b; transition: background .2s, color .2s, transform .2s; }
+.team-jump a:hover, .team-jump a:focus-visible { background: #701f35; color: #fff; transform: translateY(-2px); }
+.team-page main > section.soft { padding: 48px 0; }
+.team-page .grid.three { align-items: stretch; }
+.team-page .service-card { display: flex; flex-direction: column; min-height: 100%; }
+.team-page .service-card p:first-of-type strong { display: inline-flex; align-items: center; width: fit-content; padding: 5px 11px; border-radius: 999px; background: #f5e9ed; color: #701f35; font-size: 13px; }
+.team-page .service-card > a { align-self: flex-start; margin-top: auto; padding-top: 14px; }
+@media(max-width:760px) {
+  .team-page .page-hero { padding: 34px 0 30px; }
+  .team-page main > section.soft { padding: 38px 0; }
+  .team-jump { gap: 8px; margin-top: 20px; }
+  .team-jump a { padding: 9px 12px; font-size: 13px; }
+  .team-page .service-card { min-height: 0; }
+}
+/* Core Team preview: remove extra card height after hiding location and Publication text. */
+.team-page #core-team .service-card { min-height: 0; align-self: start; }
+.team-page #core-team .service-card > a { margin-top: 8px; padding-top: 0; }
