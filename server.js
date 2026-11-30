@@ -1,13 +1,27 @@
 const http = require("node:http");
 const fs = require("node:fs/promises");
 const path = require("node:path");
+const nodemailer = require("nodemailer");
 
 const ROOT = __dirname;
 const DATA_DIR = path.join(ROOT, "data");
 const DATA_FILE = path.join(DATA_DIR, "enquiries.csv");
 const PORT = Number(process.env.PORT) || 3000;
+
+// --- GMAIL SETTINGS ---
+const GMAIL_USER = "kkjournals2014@gmail.com";
+const GMAIL_APP_PASSWORD = process.env.GMAIL_APP_PASSWORD || "miusbeccxelyauyg";
 const ENQUIRY_TO_EMAIL = "kkjournals2014@gmail.com";
-const ENQUIRY_FROM_EMAIL = process.env.ENQUIRY_FROM_EMAIL || "";
+
+const transporter = nodemailer.createTransport({
+  service: "gmail",
+  auth: {
+    user: GMAIL_USER,
+    pass: GMAIL_APP_PASSWORD,
+  },
+});
+// ----------------------
+
 const CSV_HEADER = "Submitted At,Form Type,Name,Email,Phone,Alternate Phone,City,State,Qualification,Service,Requirements\r\n";
 const MIME_TYPES = {
   ".html": "text/html; charset=utf-8",
@@ -36,10 +50,10 @@ function csvCell(value) {
 }
 
 async function emailEnquiry(fields) {
-  const apiKey = process.env.RESEND_API_KEY;
-  if (!apiKey || !ENQUIRY_FROM_EMAIL) {
-    return { sent: false, reason: "Email delivery is not configured on the server." };
+    if (!GMAIL_APP_PASSWORD) {
+    return { sent: false, reason: "Gmail App Password is not configured on the server." };
   }
+
 
   const lines = [
     `Form: ${fields.formType}`,
@@ -56,24 +70,14 @@ async function emailEnquiry(fields) {
     fields.requirements,
   ].filter(Boolean);
 
-  const response = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${apiKey}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      from: ENQUIRY_FROM_EMAIL,
-      to: [ENQUIRY_TO_EMAIL],
-      reply_to: fields.email,
-      subject: `New ${fields.formType} enquiry from ${fields.name}`,
-      text: lines.join("\n"),
-    }),
+  await transporter.sendMail({
+    from: `"KK Journals Website" <${GMAIL_USER}>`,
+    to: ENQUIRY_TO_EMAIL,
+    replyTo: fields.email,
+    subject: `New ${fields.formType} enquiry from ${fields.name}`,
+    text: lines.join("\n"),
   });
-  if (!response.ok) {
-    const details = await response.text();
-    throw new Error(`Email service returned ${response.status}: ${details.slice(0, 300)}`);
-  }
+
   return { sent: true };
 }
 

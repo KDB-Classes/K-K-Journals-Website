@@ -2,6 +2,7 @@ const CONFIG = {
   contactEmail: "kkjournals2014@gmail.com",
   whatsappNumber: "919990091467",
 };
+
 const toggle = document.querySelector("[data-menu-toggle]");
 toggle?.addEventListener("click", () => {
   const menu = document.querySelector("[data-menu]");
@@ -26,7 +27,9 @@ async function submitLocalEnquiry(form, payload, status) {
   status.textContent = "";
   try {
     if (location.protocol === "file:") {
-      throw new Error("Please open the contact page from the website server: http://127.0.0.1:3000/contact.html");
+      throw new Error(
+        "Please open the contact page from the website server: http://127.0.0.1:3000/contact.html",
+      );
     }
     const response = await fetch("/api/enquiries", {
       method: "POST",
@@ -34,7 +37,8 @@ async function submitLocalEnquiry(form, payload, status) {
       body: JSON.stringify(payload),
     });
     const result = await response.json();
-    if (!response.ok) throw new Error(result.error || "The enquiry could not be saved.");
+    if (!response.ok)
+      throw new Error(result.error || "The enquiry could not be saved.");
     status.textContent = result.message || "Your enquiry was received.";
     if (result.emailed) {
       form.reset();
@@ -46,7 +50,9 @@ async function submitLocalEnquiry(form, payload, status) {
         `Service: ${payload.service}`,
         "",
         payload.requirements,
-      ].filter(Boolean).join("\n");
+      ]
+        .filter(Boolean)
+        .join("\n");
       const link = document.createElement("a");
       link.href = `mailto:${CONFIG.contactEmail}?subject=${encodeURIComponent(`Website enquiry from ${payload.name}`)}&body=${encodeURIComponent(body)}`;
       link.textContent = "Open an email draft to send this enquiry";
@@ -55,9 +61,10 @@ async function submitLocalEnquiry(form, payload, status) {
       status.append(document.createElement("br"), link);
     }
   } catch (error) {
-    status.textContent = error instanceof TypeError
-      ? "Could not reach the website server. Open the site at http://127.0.0.1:3000/contact.html and try again."
-      : (error.message || "Could not send the enquiry. Please try again.");
+    status.textContent =
+      error instanceof TypeError
+        ? "Could not reach the website server. Open the site at http://127.0.0.1:3000/contact.html and try again."
+        : error.message || "Could not send the enquiry. Please try again.";
   } finally {
     submit.disabled = false;
     submit.textContent = originalLabel;
@@ -67,21 +74,30 @@ async function submitLocalEnquiry(form, payload, status) {
 const form = document.querySelector("[data-enquiry-form]");
 if (form) {
   const service = new URLSearchParams(location.search).get("service");
-  if (service && Array.from(form.elements.service.options).some((option) => option.value === service))
+  if (
+    service &&
+    Array.from(form.elements.service.options).some(
+      (option) => option.value === service,
+    )
+  )
     form.elements.service.value = service;
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     if (!form.reportValidity()) return;
     const data = new FormData(form);
-    submitLocalEnquiry(form, {
-      formType: "contact",
-      name: data.get("name"),
-      email: data.get("email"),
-      phone: data.get("phone"),
-      service: data.get("service"),
-      requirements: data.get("message"),
-      agree: data.get("agree") === "on",
-    }, document.querySelector("[data-form-status]"));
+    submitLocalEnquiry(
+      form,
+      {
+        formType: "contact",
+        name: data.get("name"),
+        email: data.get("email"),
+        phone: data.get("phone"),
+        service: data.get("service"),
+        requirements: data.get("message"),
+        agree: data.get("agree") === "on",
+      },
+      document.querySelector("[data-form-status]"),
+    );
   });
 }
 
@@ -92,20 +108,23 @@ if (admission) {
     event.preventDefault();
     if (!admission.reportValidity()) return;
     const data = new FormData(admission);
-    submitLocalEnquiry(admission, {
-      formType: "admission",
-      name: data.get("fullName"),
-      email: data.get("email"),
-      phone: data.get("mobile"),
-      alternatePhone: data.get("altMobile"),
-      city: data.get("city"),
-      state: data.get("state"),
-      qualification: data.get("qualification"),
-      service: data.get("service"),
-      requirements: data.get("message"),
-      agree: data.get("agree") === "on",
-
-    }, status);
+    submitLocalEnquiry(
+      admission,
+      {
+        formType: "admission",
+        name: data.get("fullName"),
+        email: data.get("email"),
+        phone: data.get("mobile"),
+        alternatePhone: data.get("altMobile"),
+        city: data.get("city"),
+        state: data.get("state"),
+        qualification: data.get("qualification"),
+        service: data.get("service"),
+        requirements: data.get("message"),
+        agree: data.get("agree") === "on",
+      },
+      status,
+    );
   });
 }
 (() => {
@@ -183,7 +202,9 @@ document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") {
     document.querySelectorAll(".nav-dropdown.open").forEach((dropdown) => {
       dropdown.classList.remove("open");
-      dropdown.querySelector(".nav-dropdown-toggle")?.setAttribute("aria-expanded", "false");
+      dropdown
+        .querySelector(".nav-dropdown-toggle")
+        ?.setAttribute("aria-expanded", "false");
     });
   }
 });
