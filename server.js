@@ -421,7 +421,7 @@ async function handleForgotOtp(request, response) {
         "If you did not request this, please ignore this email.",
       ],
     });
-    sendJson(response, 200, { sent: true, message: "6-digit OTP has been sent to kkjournals2014@gmail.com" });
+    sendJson(response, 200, { sent: true, message: "6-digit OTP has been sent to kk*********14@gmail.com" });
   } catch {
     sendJson(response, 500, { error: "Could not send OTP email. Check server Gmail settings." });
   }

@@ -95,7 +95,7 @@
 
                 <div class="form-card">
                     <h2 style="font-size: 1.9rem">Send an enquiry</h2>
-                    <p class="muted">Fields marked * are required.</p>
+                    <p class="muted">Fields marked <span class="req">*</span> are required.</p>
                     <form data-enquiry-form>
                         <div class="fields">
                             <!-- Form Fields -->
@@ -157,7 +157,7 @@
                             </div>
 
                             <div class="field full">
-                                <label for="message">Your requirements *</label>
+                                <label for="message">Your requirements <span class="req">*</span></label>
                                 <textarea id="message" name="message" required minlength="15" maxlength="5000" placeholder="Tell us your topic, document type, requested work, and preferred deadline."></textarea>
                                 <small>Please do not share passwords or confidential personal details in this form.</small>
                             </div>
@@ -166,7 +166,7 @@
                                 <label>
                                     <input style="width: auto" type="checkbox" name="agree" required />
                                     I agree that KK Journals may receive these details by email
-                                    and contact me about this request. *
+                                    and contact me about this request.<span class="req">*</span>
                                 </label>
                             </div>
 
@@ -180,10 +180,7 @@
                             Send enquiry
                         </button>
                         <p class="form-status" role="status" aria-live="polite" data-form-status></p>
-                        <p class="smallprint">
-                            Open this page through the website server at
-                            http://127.0.0.1:3000/contact.html.
-                        </p>
+                        
                     </form>
                 </div>
             </div>
