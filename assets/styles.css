@@ -714,6 +714,26 @@ button:focus-visible {
     font-size: 16px
 }
 
+.phase-continue-one{
+    width:200px;
+    margin-top: 24px;
+    border: 1px solid #c9b7bd;
+    border-radius: 8px;
+    padding: 12px 18px;
+    text-align: center;
+    text-decoration: none;
+    font-weight: bold;
+    background: #701f35;
+    color: #d9c3ca;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    transition: box-shadow 0.3s ease;
+}
+
+.phase-continue-one:hover{
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+}
+
+
 .flow-node h4 {
     font-size: 18px;
     line-height: 1.35;
