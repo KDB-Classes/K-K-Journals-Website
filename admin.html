@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>Admin Dashboard | KK Journals</title>
+  <link rel="icon" type="image/jpeg" href="assets/kklogo.jpg" />
+  <link rel="stylesheet" href="assets/admin.css" />
+</head>
+<body>
+
+  <!-- LOGIN & FORGOT PASSWORD SECTION -->
+  <div id="loginSection" class="login-wrap hidden">
+    <div class="login-card">
+      <!-- Normal Login View -->
+      <div id="loginView">
+        <h2>KK Journals Admin</h2>
+        <p>Authorized personnel only. Sign in to continue.</p>
+        <form id="loginForm">
+          <label class="field-label" for="adminUserInput">Admin Username</label>
+          <input type="text" id="adminUserInput" class="input" autocomplete="username" required style="margin-bottom: 0.85rem;" />
+          
+          <label class="field-label" for="adminPassInput">Password</label>
+          <input type="password" id="adminPassInput" class="input" autocomplete="current-password" required style="margin-bottom: 0.6rem;" />
+          
+          <div style="text-align: right; margin-bottom: 1.1rem;">
+            <button type="button" id="showForgotBtn" class="link-btn">Forgot / Reset Password?</button>
+          </div>
+
+          <button type="submit" id="loginBtn" class="btn" style="width: 100%;">Secure Login</button>
+          <p id="loginError" style="color: #dc2626; font-size: 0.85rem; margin-top: 0.75rem;"></p>
+        </form>
+      </div>
+
+      <!-- Forgot Password View -->
+      <div id="forgotView" class="hidden">
+        <h2>Reset Admin Password</h2>
+        <p>We will send a 6-digit OTP to <strong>kkjournals2014@gmail.com</strong>.</p>
+        
+        <button type="button" id="sendOtpBtn" class="btn btn-outline" style="width: 100%; margin-bottom: 1rem;">
+          Send OTP to Admin Gmail
+        </button>
+
+        <form id="resetOtpForm">
+          <label class="field-label" for="otpInput">Enter 6-Digit OTP</label>
+          <input type="text" id="otpInput" class="input" maxlength="6" placeholder="123456" required style="margin-bottom: 0.85rem;" />
+
+          <label class="field-label" for="resetNewPassInput">New Password (min 6 chars)</label>
+          <input type="password" id="resetNewPassInput" class="input" minlength="6" required style="margin-bottom: 1rem;" />
+
+          <button type="submit" id="resetPassSubmitBtn" class="btn" style="width: 100%;">Verify OTP &amp; Save Password</button>
+        </form>
+
+        <p id="forgotMsg" style="font-size: 0.85rem; margin-top: 0.75rem;"></p>
+        <div style="margin-top: 1rem; text-align: center;">
+          <button type="button" id="backToLoginBtn" class="link-btn">← Back to Login</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DASHBOARD SECTION -->
+  <div id="dashboardSection" class="hidden">
+    <header class="topbar">
+      <h1>KK Journals — Enquiry Admin Dashboard</h1>
+      <div class="topbar-actions">
+        <button id="exportBtn" class="btn btn-outline">⬇ Download Excel (.csv)</button>
+        <button id="openChangePassBtn" class="btn btn-outline">🔑 Change Password</button>
+        <button id="logoutBtn" class="btn btn-outline">Logout</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="stats">
+        <div class="stat-card"><small>Total Shown</small><div id="statTotal">0</div></div>
+        <div class="stat-card"><small>Contact Enquiries</small><div id="statContact">0</div></div>
+        <div class="stat-card"><small>Admission Enquiries</small><div id="statAdmission">0</div></div>
+      </div>
+
+      <div class="controls">
+        <div class="control-group">
+          <label>Search (Name, Phone, City, Email)</label>
+          <input type="text" id="searchInput" class="input" placeholder="Type to search..." />
+        </div>
+        <div class="control-group">
+          <label>Filter by Month</label>
+          <input type="month" id="monthFilter" class="input" />
+        </div>
+        <div class="control-group">
+          <label>Filter by Specific Day</label>
+          <input type="date" id="dayFilter" class="input" />
+        </div>
+        <div class="control-group">
+          <label>Form Type</label>
+          <select id="typeFilter" class="input">
+            <option value="">All Forms</option>
+            <option value="Contact">Contact</option>
+            <option value="Admission">Admission</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label>Sort By Date</label>
+          <select id="sortOrder" class="input">
+            <option value="newest">Newest First (Latest)</option>
+            <option value="oldest">Oldest First</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <button id="resetFiltersBtn" class="btn btn-outline" style="width: 100%;">Reset Filters</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date &amp; Time</th>
+              <th>Type</th>
+              <th>Name &amp; Qualification</th>
+              <th>Contact Details</th>
+              <th>City / State</th>
+              <th>Service</th>
+              <th>Requirements</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <!-- CHANGE PASSWORD MODAL -->
+  <div id="changePassModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <h3 style="margin: 0 0 1rem; color: var(--primary);">Change Admin Password</h3>
+      <form id="changePassForm">
+        <label class="field-label" for="oldPassInput">Current Password</label>
+        <input type="password" id="oldPassInput" class="input" required style="margin-bottom: 0.85rem;" />
+
+        <label class="field-label" for="newPassInput">New Password (min 6 chars)</label>
+        <input type="password" id="newPassInput" class="input" minlength="6" required style="margin-bottom: 1rem;" />
+
+        <div style="display: flex; gap: 0.5rem;">
+          <button type="submit" class="btn" style="flex: 1;">Update Password</button>
+          <button type="button" id="closeChangePassBtn" class="btn btn-outline">Cancel</button>
+        </div>
+        <p id="changePassMsg" style="font-size: 0.85rem; margin-top: 0.75rem;"></p>
+      </form>
+    </div>
+  </div>
+
+  <script src="assets/admin.js"></script>
+</body>
+</html>
