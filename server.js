@@ -1,4 +1,3 @@
-
 const http = require("node:http");
 const fs = require("node:fs/promises");
 const path = require("node:path");
@@ -9,6 +8,7 @@ const ROOT = __dirname;
 const DATA_DIR = path.join(ROOT, "data");
 const DATA_FILE = path.join(DATA_DIR, "enquiries.csv");
 const AUTH_FILE = path.join(DATA_DIR, "admin-auth.json");
+const CERT_FILE = path.join(DATA_DIR, "certificates.json");
 const PORT = Number(process.env.PORT) || 3000;
 const HOST = process.env.HOST || "0.0.0.0";
 
@@ -357,13 +357,13 @@ async function handleAdminLogin(request, response) {
       sendSecurityEmail({
         subject: "⚠️ ALERT: 3 Failed Admin Login Attempts — KK Journals",
         messageLines: [
-          "Someone has attempted to log in to the KK Journals Admin Dashboard with an incorrect password (Account locked for 15 minutes):",
+          "Someone attempted to log in to KK Journals Admin Dashboard with wrong password 3 times (Locked for 15 minutes):",
           "",
           `• Attempted Username: ${enteredUser || "(empty)"}`,
           `• IP Address: ${ip}`,
           `• Device / Browser: ${userAgent}`,
           "",
-          "If you wish to change your password, please click on 'Forgot Password' on the Admin Login page and use the OTP to set a new password.",
+          "Click 'Forgot / Reset Password?' on the Admin Login page to reset via Gmail OTP.",
         ],
       }).catch(() => {});
 
@@ -384,13 +384,13 @@ async function handleAdminLogin(request, response) {
   sendSecurityEmail({
     subject: "🔔 Admin Login Alert — KK Journals Dashboard",
     messageLines: [
-      "A login has just occurred in the KK Journals admin dashboard:",
+      "A successful login occurred in the KK Journals Admin Dashboard:",
       "",
       `• Username: ${enteredUser}`,
       `• IP Address: ${ip}`,
       `• Device / Browser: ${userAgent}`,
       "",
-      "If you did not initiate this login, please change your password immediately.",
+      "If this wasn't you, change your password immediately.",
     ],
   }).catch(() => {});
 
@@ -412,16 +412,14 @@ async function handleForgotOtp(request, response) {
     await sendSecurityEmail({
       subject: `🔐 Admin Password Reset OTP: ${otpCode} — KK Journals`,
       messageLines: [
-        "A request for an OTP to reset the KK Journals admin password has been received:",
+        "OTP request received to reset KK Journals Admin Password:",
         "",
         `• Your 6-Digit OTP: ${otpCode}`,
         `• Valid for: 10 minutes`,
         `• Requested from IP: ${ip}`,
-        "",
-        "If you did not request this, please ignore this email.",
       ],
     });
-    sendJson(response, 200, { sent: true, message: "6-digit OTP has been sent to kk*********14@gmail.com" });
+    sendJson(response, 200, { sent: true, message: "6-digit OTP has been sent to kkjournals2014@gmail.com" });
   } catch {
     sendJson(response, 500, { error: "Could not send OTP email. Check server Gmail settings." });
   }
@@ -469,7 +467,7 @@ async function handleResetWithOtp(request, response) {
   sendSecurityEmail({
     subject: "✅ Admin Password Changed Successfully — KK Journals",
     messageLines: [
-      "The password for KK Journals admin dashboard has been successfully changed via OTP.",
+      "KK Journals Admin Dashboard password was reset via OTP.",
       `• IP Address: ${getClientIp(request)}`,
     ],
   }).catch(() => {});
@@ -510,7 +508,7 @@ async function handleChangePassword(request, response) {
   sendSecurityEmail({
     subject: "✅ Admin Password Changed — KK Journals",
     messageLines: [
-      "The password of KK Journals admin dashboard has been changed from the dashboard.",
+      "KK Journals Admin Dashboard password was changed from inside the dashboard.",
       `• IP Address: ${getClientIp(request)}`,
     ],
   }).catch(() => {});
@@ -561,6 +559,172 @@ async function handleAdminDelete(request, response) {
     sendJson(response, 200, { deleted: true });
   } catch {
     sendJson(response, 500, { error: "Could not delete enquiry." });
+  }
+}
+
+// --- CERTIFICATES & LETTERS API ---
+async function readAllCertificates() {
+  try {
+    const raw = await fs.readFile(CERT_FILE, "utf8");
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (err) {
+    if (err.code === "ENOENT") return [];
+    throw err;
+  }
+}
+
+async function writeAllCertificates(list) {
+  await fs.mkdir(DATA_DIR, { recursive: true });
+  await fs.writeFile(CERT_FILE, JSON.stringify(list, null, 2), "utf8");
+}
+
+async function handleCertList(request, response) {
+  if (!isAuthenticated(request)) {
+    sendJson(response, 401, { error: "Unauthorized. Please login." });
+    return;
+  }
+  try {
+    const certs = await readAllCertificates();
+    sendJson(response, 200, { certificates: certs });
+  } catch {
+    sendJson(response, 500, { error: "Could not read documents." });
+  }
+}
+
+async function handleCertSave(request, response) {
+  if (!isAuthenticated(request)) {
+    sendJson(response, 401, { error: "Unauthorized. Please login." });
+    return;
+  }
+  let input;
+  try {
+    input = await readJsonBody(request, 16_000);
+  } catch {
+    sendJson(response, 400, { error: "Invalid document data." });
+    return;
+  }
+
+  const certNo = String(input.certNo || "").trim().toUpperCase().slice(0, 80);
+  const originalCertNo = String(input.originalCertNo || "").trim().toUpperCase();
+  const certType = String(input.certType || "Training Certificate").trim().slice(0, 80);
+  const participantName = String(input.participantName || "").trim().slice(0, 180);
+  const candidateDetail = String(input.candidateDetail || "").trim().slice(0, 250);
+  const programmeName = String(input.programmeName || "").trim().slice(0, 300);
+  const startDate = String(input.startDate || "").trim().slice(0, 50);
+  const endDate = String(input.endDate || "").trim().slice(0, 50);
+  const durationText = String(input.durationText || "").trim().slice(0, 80);
+  const locationText = String(input.locationText || "").trim().slice(0, 150);
+  const stipendText = String(input.stipendText || "").trim().slice(0, 120);
+  const issueDate = String(input.issueDate || "").trim().slice(0, 50);
+  const signatoryName = String(input.signatoryName || "").trim().slice(0, 120);
+  const signatoryRole = String(input.signatoryRole || "").trim().slice(0, 120);
+  const customBody = String(input.customBody || "").trim().slice(0, 2500);
+
+  if (!certNo || !participantName || !programmeName || !startDate || !issueDate) {
+    sendJson(response, 400, { error: "Please fill all required document fields." });
+    return;
+  }
+
+  try {
+    const certs = await readAllCertificates();
+    const editTarget = originalCertNo || certNo;
+    const existingIdx = certs.findIndex((c) => c.certNo.toUpperCase() === editTarget);
+
+    if (!originalCertNo && existingIdx !== -1) {
+      sendJson(response, 409, { error: `Document No. "${certNo}" already exists! Use Edit or change number.` });
+      return;
+    }
+
+    if (originalCertNo && originalCertNo !== certNo && certs.some((c) => c.certNo.toUpperCase() === certNo)) {
+      sendJson(response, 409, { error: `Document No. "${certNo}" is already assigned to another candidate.` });
+      return;
+    }
+
+    const record = {
+      certNo,
+      certType,
+      participantName,
+      candidateDetail,
+      programmeName,
+      startDate,
+      endDate,
+      durationText,
+      locationText,
+      stipendText,
+      issueDate,
+      signatoryName,
+      signatoryRole,
+      customBody,
+      createdAt: existingIdx !== -1 ? certs[existingIdx].createdAt : new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+    };
+
+    if (existingIdx !== -1) {
+      certs[existingIdx] = record;
+    } else {
+      certs.unshift(record);
+    }
+
+    await writeAllCertificates(certs);
+    sendJson(response, 200, { saved: true, certificate: record });
+  } catch {
+    sendJson(response, 500, { error: "Could not save document." });
+  }
+}
+
+async function handleCertDelete(request, response) {
+  if (!isAuthenticated(request)) {
+    sendJson(response, 401, { error: "Unauthorized. Please login." });
+    return;
+  }
+  let input;
+  try {
+    input = await readJsonBody(request, 2000);
+  } catch {
+    sendJson(response, 400, { error: "Invalid request." });
+    return;
+  }
+  const certNo = String(input.certNo || "").trim().toUpperCase();
+  try {
+    const certs = await readAllCertificates();
+    const filtered = certs.filter((c) => c.certNo.toUpperCase() !== certNo);
+    await writeAllCertificates(filtered);
+    sendJson(response, 200, { deleted: true });
+  } catch {
+    sendJson(response, 500, { error: "Could not delete document." });
+  }
+}
+
+async function handlePublicCertVerify(request, response, url) {
+  const certNo = String(url.searchParams.get("certNo") || "").trim().toUpperCase();
+  if (!certNo) {
+    sendJson(response, 400, { valid: false, error: "Please enter a Certificate / Document Number." });
+    return;
+  }
+  try {
+    const certs = await readAllCertificates();
+    const found = certs.find((c) => c.certNo.toUpperCase() === certNo);
+    if (!found) {
+      sendJson(response, 404, { valid: false, error: "Document not found. Please check the number." });
+      return;
+    }
+    sendJson(response, 200, {
+      valid: true,
+      certificate: {
+        certNo: found.certNo,
+        certType: found.certType,
+        participantName: found.participantName,
+        programmeName: found.programmeName,
+        startDate: found.startDate,
+        endDate: found.endDate,
+        durationText: found.durationText,
+        issueDate: found.issueDate,
+        signatoryName: found.signatoryName || "Authorized Signatory",
+      },
+    });
+  } catch {
+    sendJson(response, 500, { valid: false, error: "Verification service error." });
   }
 }
 
@@ -633,6 +797,16 @@ const server = http.createServer(async (request, response) => {
     if (request.method === "GET") return await handleAdminGet(request, response);
     if (request.method === "DELETE") return await handleAdminDelete(request, response);
     return response.writeHead(405, { Allow: "GET, DELETE" }).end("Method not allowed");
+  }
+  if (url.pathname === "/api/admin/certificates") {
+    if (request.method === "GET") return await handleCertList(request, response);
+    if (request.method === "POST") return await handleCertSave(request, response);
+    if (request.method === "DELETE") return await handleCertDelete(request, response);
+    return response.writeHead(405, { Allow: "GET, POST, DELETE" }).end("Method not allowed");
+  }
+  if (url.pathname === "/api/verify-certificate") {
+    if (request.method !== "GET") return response.writeHead(405, { Allow: "GET" }).end("Method not allowed");
+    return await handlePublicCertVerify(request, response, url);
   }
 
   if (request.method !== "GET" && request.method !== "HEAD") {
