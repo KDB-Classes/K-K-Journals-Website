@@ -116,6 +116,48 @@ h3 {
     font-weight: bold
 }
 
+.gradient-heading {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 3rem;
+    font-weight: 800;
+    line-height: 1.2;
+    
+    /* Multi-color linear gradient */
+    background: linear-gradient(
+        270deg,
+        #710303d6,
+        #936504,
+        #034757,
+        #650258,
+        #27036d,
+        #6d0404
+    );
+    /* making the gradient larger */
+    background-size: 400% 400%;
+    
+    /* Gradient color under text */
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    
+    /* Continuous animation */
+    animation: gradientFlow 8s ease infinite;
+}
+
+    /* Animation keyframes */
+@keyframes gradientFlow {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
 .section {
     padding: 65px 0
 }
