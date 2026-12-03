@@ -1006,3 +1006,66 @@ async function deleteCertificate(certNo) {
     alert("Could not delete document: " + err.message);
   }
 }
+
+// Export Issued Certificates & Letters to Excel (.csv)
+document.getElementById("exportCertsBtn").addEventListener("click", () => {
+  const q = document.getElementById("certSearchInput").value.toLowerCase().trim();
+  const typeVal = document.getElementById("certTypeFilter").value;
+
+  const list = allCerts.filter((c) => {
+    if (typeVal && c.certType !== typeVal) return false;
+    if (q) {
+      const blob = `${c.certNo} ${c.participantName} ${c.programmeName} ${c.certType}`.toLowerCase();
+      if (!blob.includes(q)) return false;
+    }
+    return true;
+  });
+
+  if (list.length === 0) return alert("Download karne ke liye koi certificate/letter record nahi hai.");
+
+  const headers = [
+    "Document No",
+    "Document Type",
+    "Candidate Name",
+    "Candidate Details",
+    "Programme / Designation",
+    "Start Date",
+    "End Date",
+    "Duration",
+    "Location / Mode",
+    "Stipend / Salary",
+    "Issue Date",
+    "Signatory Name",
+    "Signatory Designation",
+  ];
+
+  const csvRows = [headers.join(",")];
+  list.forEach((c) => {
+    const row = [
+      c.certNo,
+      c.certType,
+      c.participantName,
+      c.candidateDetail,
+      c.programmeName,
+      c.startDate,
+      c.endDate,
+      c.durationText,
+      c.locationText,
+      c.stipendText,
+      c.issueDate,
+      c.signatoryName,
+      c.signatoryRole,
+    ].map((v) => `"${String(v || "").replace(/"/g, '""')}"`);
+    csvRows.push(row.join(","));
+  });
+
+  const fileTag = typeVal ? typeVal.replace(/[^a-zA-Z0-9]+/g, "_") : "All_Documents";
+  const blob = new Blob([csvRows.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `KK_Journals_${fileTag}_${new Date().toISOString().slice(0, 10)}.csv`;
+  a.click();
+  URL.revokeObjectURL(url);
+});
+
