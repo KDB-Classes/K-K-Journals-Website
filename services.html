@@ -15,18 +15,27 @@
 
 <body><a class="skip" href="#main">Skip to content</a>
     <header class="site-header">
-        <div class="container nav"><a class="logo" href="index.html" aria-label="KK Journals home"><img
-                    src="assets/kklogo.jpg" alt="KK Journals logo"><span class="brand-name">KK
-                    Journals<small>Educational Excellence</small></span></a><button class="menu-toggle" type="button"
-                data-menu-toggle aria-controls="primary-nav" aria-expanded="false">☰ Menu</button>
-            <nav class="nav-links" id="primary-nav" aria-label="Main navigation" data-menu><a href="index.html">Home</a>
-                <div class="nav-dropdown"><button class="nav-dropdown-toggle" type="button" aria-expanded="false"
-                        aria-controls="about-submenu">About <span aria-hidden="true">▾</span></button>
-                    <div class="nav-dropdown-menu" id="about-submenu"><a href="about.html">About KK Journals</a><a
-                            href="journey.html">Since 2014</a><a href="faq.html">FAQs</a></div>
-                </div><a href="team.html">Our Team</a><a href="services.html" class="active"
-                    aria-current="page">Services</a><a href="process.html">Our Process</a><a
-                    href="admission-process.html">Admission</a><a href="contact.html">Contact Us</a>
+        <div class="container nav">
+            <a class="logo" href="index.html" aria-label="KK Journals home">
+                <img src="assets/kklogo.jpg" alt="KK Journals logo">
+                <span class="brand-name">KK Journals<small>Educational Excellence</small></span>
+            </a>
+            <button class="menu-toggle" type="button" data-menu-toggle aria-controls="primary-nav" aria-expanded="false">☰ Menu</button>
+            <nav class="nav-links" id="primary-nav" aria-label="Main navigation" data-menu>
+                <a href="index.html">Home</a>
+                <div class="nav-dropdown">
+                    <button class="nav-dropdown-toggle" type="button" aria-expanded="false" aria-controls="about-submenu">About <span aria-hidden="true">▾</span></button>
+                    <div class="nav-dropdown-menu" id="about-submenu">
+                        <a href="about.html">About KK Journals</a>
+                        <a href="journey.html">Since 2014</a>
+                        <a href="faq.html">FAQs</a>
+                    </div>
+                </div>
+                <a href="team.html">Our Team</a>
+                <a href="services.html" class="active" aria-current="page">Services</a>
+                <a href="process.html">Our Process</a>
+                <a href="admission-process.html">Admission</a>
+                <a href="contact.html">Contact Us</a>
             </nav>
         </div>
     </header>
@@ -44,18 +53,19 @@
             <div class="container">
                 <div class="service-explorer" data-service-explorer>
                     <div class="service-toolbar">
-                        <div class="service-filters" role="group" aria-label="Filter services"><button type="button"
-                                data-service-filter="All" aria-pressed="true">All</button><button type="button"
-                                data-service-filter="Research" aria-pressed="false">Research</button><button
-                                type="button" data-service-filter="Publication"
-                                aria-pressed="false">Publication</button><button type="button"
-                                data-service-filter="Admission" aria-pressed="false">Admission</button><button
-                                type="button" data-service-filter="Technology"
-                                aria-pressed="false">Technology</button><button type="button"
-                                data-service-filter="Printing" aria-pressed="false">Printing</button>
-                            </div>
-                            <label class="service-search">Find a service<input class="service-search-input" type="search" data-service-search
-                                placeholder="Search services…" aria-label="Search services"></label>
+                        <div class="service-filters" role="group" aria-label="Filter services">
+                            <button type="button" data-service-filter="All" aria-pressed="true">All</button>
+                            <button type="button" data-service-filter="Research" aria-pressed="false">Research</button>
+                            <button type="button" data-service-filter="Publication" aria-pressed="false">Publication</button>
+                            <button type="button" data-service-filter="Admission" aria-pressed="false">Admission</button>
+                            <button type="button" data-service-filter="Technology" aria-pressed="false">Technology</button>
+                            <button type="button" data-service-filter="Printing" aria-pressed="false">Printing</button>
+                            <button type="button" data-service-filter="Training" aria-pressed="false">Training</button>
+                        </div>
+                        <label class="service-search">
+                            Find a service
+                            <input class="service-search-input" type="search" data-service-search placeholder="Search services…" aria-label="Search services">
+                        </label>
                     </div>
                     <p class="service-result-count" aria-live="polite">6 services</p>
                     <div class="grid three graphic-services">
@@ -182,6 +192,48 @@
                                     about this service</a>
                             </div>
                         </article>
+                        <article class="service-card graphic-service" data-service-category="Training">
+                            <div class="service-art">
+                                <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M20 6 4 14l16 8 16-8-16-8z" />
+                                <path d="M10 18v8c0 3 4.5 5 10 5s10-2 10-5v-8M34 15v10" />
+                                </svg><span class="service-number">07</span><span class="service-orbit" aria-hidden="true"></span>
+                            </div>
+                            <div class="service-card-copy">
+                                <span class="service-category">Training &amp; Workshops</span>
+                                <h3>Research &amp; Skill Training Programs</h3>
+                                <p>Hands-on training programs, academic workshops, and skill development courses with QR-verified certification.</p>
+                                <ul>
+                                    <li>Research Methodology &amp; Data Analysis training</li>
+                                    <li>Academic Writing, Editing &amp; Publication workshops</li>
+                                    <li>Web Development &amp; IT skill training programs</li>
+                                    <li>Official QR-verified Training &amp; Workshop Certificate</li>
+                                </ul>
+                                <a href="contact.html?service=Research%20%26%20Skill%20Training%20Programs">Apply for training</a>
+                            </div>
+                        </article>
+                        <article class="service-card graphic-service" data-service-category="Training">
+                            <div class="service-art"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor"
+                                    stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"
+                                    aria-hidden="true">
+                                    <rect x="6" y="7" width="28" height="26" rx="3" />
+                                    <path d="M13 15h14M13 21h10M13 27h6" />
+                                    <circle cx="28" cy="26" r="3" />
+                                </svg><span class="service-number">08</span><span class="service-orbit"
+                                    aria-hidden="true"></span></div>
+                            <div class="service-card-copy"><span class="service-category">Internships</span>
+                                <h3>Academic &amp; Technical Internships</h3>
+                                <p>Structured short-term and long-term internships with mentorship, offer letters, and verified completion certificates.</p>
+                                <ul>
+                                    <li>1 to 6 months guided internship tracks</li>
+                                    <li>Editorial, Research &amp; Software Development roles</li>
+                                    <li>Official Joining cum Offer Letter &amp; Experience Letter</li>
+                                    <li>Online certificate verification via unique Document ID</li>
+                                </ul><a href="contact.html?service=Academic%20%26%20Technical%20Internships">Apply for
+                                    internship</a>
+                            </div>
+                        </article>
+
                     </div>
                     <p data-service-empty hidden>No services match. Try another search or category.</p>
                 </div>
