@@ -110,11 +110,12 @@ const MIME_TYPES = {
   ".html": "text/html; charset=utf-8",
   ".css": "text/css; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
-  ".jpg": "image/jpeg",
+  ".jpg": "image/jpg",
   ".jpeg": "image/jpeg",
   ".png": "image/png",
   ".svg": "image/svg+xml",
   ".txt": "text/plain; charset=utf-8",
+  ".webp": "image/webp" // <-- Ye line zaroor add karein
 };
 
 function sendJson(response, status, body, extraHeaders = {}) {
