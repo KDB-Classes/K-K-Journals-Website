@@ -634,8 +634,8 @@ function updateCertificatePreview() {
       </div>
       <div class="doc-office-info">
         <div><strong>Offices:</strong></div>
-        <div>Janakpuri, New Delhi</div>
-        <div>Ratu Road, Ranchi</div>
+        <div>‣ Janakpuri, New Delhi</div>
+        <div>‣ Ratu Road, Ranchi</div>
         <div>+91 99900 91467</div>
       </div>
     `;
@@ -1069,3 +1069,13 @@ document.getElementById("exportCertsBtn").addEventListener("click", () => {
   URL.revokeObjectURL(url);
 });
 
+// Password Show / Hide Toggle Handler
+document.querySelectorAll("[data-toggle-pass]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const input = document.getElementById(btn.getAttribute("data-toggle-pass"));
+    if (!input) return;
+    const isHidden = input.type === "password";
+    input.type = isHidden ? "text" : "password";
+    btn.textContent = isHidden ? "Hide" : "Show";
+  });
+});

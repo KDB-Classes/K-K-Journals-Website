@@ -409,14 +409,15 @@ tr:hover {
 
 .doc-sheet.is-landscape .doc-frame-inner {
   border: 1.5px solid #b8860b;
-  padding: 22px 36px;
+  padding: 24px 40px;
   height: 100%;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-start;
   text-align: center;
   background: rgba(255, 255, 255, 0.85);
 }
+
 
 .doc-sheet.is-landscape .doc-header {
   display: flex;
@@ -458,7 +459,7 @@ tr:hover {
 }
 
 .doc-sheet.is-landscape .doc-title {
-  margin: 14px 0 10px;
+  margin: 46px 0 18px;
   font-size: 22px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -466,6 +467,10 @@ tr:hover {
   text-transform: uppercase;
   text-decoration: underline;
   text-underline-offset: 6px;
+}
+
+.doc-sheet.is-landscape .doc-footer {
+  margin-top: auto;
 }
 
 .doc-sheet.is-landscape .doc-body {
@@ -506,7 +511,7 @@ tr:hover {
   height: 100%;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-start;
   position: relative;
   z-index: 1;
 }
@@ -565,7 +570,7 @@ tr:hover {
 }
 
 .doc-sheet.is-portrait .doc-title {
-  margin: 16px 0 14px;
+  margin: 42px 0 16px;
   font-size: 16px;
   font-weight: 700;
   letter-spacing: 1px;
@@ -575,6 +580,11 @@ tr:hover {
   text-decoration: underline;
   text-underline-offset: 5px;
 }
+
+.doc-sheet.is-portrait .doc-footer {
+  margin-top: auto;
+}
+
 
 .doc-sheet.is-portrait .doc-body {
   font-size: 13.5px;
@@ -758,4 +768,31 @@ tr:hover {
     min-height: 296mm !important;
     padding: 14mm 18mm !important;
   }
+}
+
+/* Password Show / Hide Toggle */
+.pass-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.pass-wrap .input {
+  padding-right: 3.4rem;
+}
+
+.toggle-pass-btn {
+  position: absolute;
+  right: 0.65rem;
+  background: none;
+  border: none;
+  color: var(--primary);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0.25rem 0.35rem;
+}
+
+.toggle-pass-btn:hover {
+  text-decoration: underline;
 }
