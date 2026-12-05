@@ -76,39 +76,91 @@ async function submitLocalEnquiry(form, payload, status) {
   }
 }
 
-const form = document.querySelector("[data-enquiry-form]");
-if (form) {
-  const service = new URLSearchParams(location.search).get("service");
-  if (
-    service &&
-    Array.from(form.elements.service.options).some(
-      (option) => option.value === service,
-    )
-  )
-    form.elements.service.value = service;
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
-    if (!form.reportValidity()) return;
-    const data = new FormData(form);
-    submitLocalEnquiry(
-      form,
-      {
-        formType: "contact",
-        name: data.get("name"),
-        email: data.get("email"),
-        phone: data.get("phone"),
-        alternatePhone: data.get("altMobile"),
-        city: data.get("city"),
-        state: data.get("state"),
-        qualification: data.get("qualification"),
-        service: data.get("service"),
-        requirements: data.get("message"),
-        agree: data.get("agree") === "on",
-      },
-      document.querySelector("[data-form-status]"),
-    );
+const form = document.addEventListener("DOMContentLoaded", function () {
+    const form = document.querySelector("[data-enquiry-form]");
+    if (!form) return;
+
+    const statusEl = form.querySelector("[data-form-status]");
+    const phoneInput = form.querySelector("#phone");
+    const altMobileInput = form.querySelector("#altMobile");
+
+    // Phone fields mein sirf numbers type hone dena
+    [phoneInput, altMobileInput].forEach((input) => {
+      if (!input) return;
+      input.addEventListener("input", function () {
+        this.value = this.value.replace(/\D/g, "").slice(0, 10);
+      });
+    });
+
+    form.addEventListener("submit", function (e) {
+      const name = form.name.value.trim();
+      const phone = form.phone.value.trim();
+      const altMobile = form.altMobile.value.trim();
+      const email = form.email.value.trim();
+      const city = form.city.value.trim();
+      const state = form.state.value.trim();
+      const qualification = form.qualification.value;
+      const service = form.service.value;
+      const message = form.message.value.trim();
+      const agree = form.agree.checked;
+
+      const nameRegex = /^[A-Za-z\s\.]{2,120}$/;
+      const textRegex = /^[A-Za-z\s]{2,}$/;
+      const phoneRegex = /^[6-9]\d{9}$/;
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+      let errorMessage = "";
+      let invalidField = null;
+
+      if (!nameRegex.test(name)) {
+        errorMessage = "Please enter a valid full name (letters only, min 2 characters).";
+        invalidField = form.name;
+      } else if (!phoneRegex.test(phone)) {
+        errorMessage = "Please enter a valid 10-digit mobile number.";
+        invalidField = form.phone;
+      } else if (altMobile !== "" && !phoneRegex.test(altMobile)) {
+        errorMessage = "Please enter a valid 10-digit WhatsApp / Alternate number.";
+        invalidField = form.altMobile;
+      } else if (!emailRegex.test(email)) {
+        errorMessage = "Please enter a valid email address.";
+        invalidField = form.email;
+      } else if (!textRegex.test(city)) {
+        errorMessage = "Please enter a valid city name.";
+        invalidField = form.city;
+      } else if (!textRegex.test(state)) {
+        errorMessage = "Please enter a valid state name.";
+        invalidField = form.state;
+      } else if (!qualification) {
+        errorMessage = "Please select your highest qualification.";
+        invalidField = form.qualification;
+      } else if (!service) {
+        errorMessage = "Please select a service or course.";
+        invalidField = form.service;
+      } else if (message.length < 15) {
+        errorMessage = "Please describe your requirements in at least 15 characters.";
+        invalidField = form.message;
+      } else if (!agree) {
+        errorMessage = "Please accept the agreement checkbox to proceed.";
+        invalidField = form.agree;
+      }
+
+      if (errorMessage) {
+        e.preventDefault();
+        e.stopImmediatePropagation(); // Agar aapka koi purana submit script laga hai to use rokne ke liye
+        if (statusEl) {
+          statusEl.textContent = errorMessage;
+          statusEl.style.color = "#dc2626";
+        }
+        if (invalidField) invalidField.focus();
+      } else {
+        if (statusEl) {
+          statusEl.textContent = "";
+          statusEl.style.color = "";
+        }
+      }
+    }, true); // 'true' (capture phase) taaki aapke existing form submit handler se pehle validation run ho
   });
-}
+
 
 const admission = document.querySelector("[data-admission-form]");
 if (admission) {
